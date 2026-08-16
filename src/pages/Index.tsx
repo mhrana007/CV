@@ -96,6 +96,9 @@ const skillGroups = {
     "Visual Studio",
     "RDLC",
     "Crystal Reports",
+    "Responsive UI",
+    "Admin dashboards",
+    "Embeddable iframe chatbot",
   ],
 };
 
@@ -140,8 +143,8 @@ const experiences = [
     company: "Advanced Software and IT Service",
     period: "October 2015 - October 2016",
     bullets: [
-      "Developed CRM and ERP modules using ASP.NET MVC, C#, JavaScript, jQuery, and SQL Server.",
-      "Worked on DealerCRM, supporting vehicle inventory management and customer lead tracking for car dealerships and finance providers.",
+      "Developed Hospital Management System software using C# and WPF, with SQL Server for data management and RDLC for reporting.",
+      "Worked on Real Estate, Apartments, Construction & Land Management software solutions.",
     ],
   },
 ];
@@ -164,6 +167,18 @@ const projects = [
     description:
       "Web-based security management platform for building operations, supporting clients including SMS Security Canada and MAGNUM Security USA.",
     stack: ".NET Core, Angular, SQL Server",
+  },
+  {
+    name: "Parking Management System",
+    description:
+      "Parking management system that allows residents to book available parking spaces based on parking permissions, register guest vehicles, provide temporary parking access, and support security guard monitoring with parking violations and fines.",
+    stack: "C#, .NET Core, Angular, PostgreSQL",
+  },
+  {
+    name: "CRM (DealerCRM)",
+    description:
+      "CRM solution for car dealerships and car finance providers in the USA, supporting vehicle inventory management and customer lead management.",
+    stack: "C#, ASP.NET MVC, JavaScript, jQuery, SQL Server",
   },
   {
     name: "ERP & eCommerce Systems",
