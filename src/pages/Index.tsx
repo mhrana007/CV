@@ -106,7 +106,7 @@ const experiences = [
   {
     role: "Senior Software Engineer",
     company: "Xtroit",
-    period: "July 2025 - Present",
+    period: "July 2025 - September 2026",
     bullets: [
       "Built and maintained AI SMART Assistance, a secure multi-tenant AI chatbot platform for Town Council operations using Next.js, FastAPI, Amazon Bedrock, and Strands Agents.",
       "Implemented streaming AI chat responses, session management, chat history restoration, file upload, and tool execution progress tracking.",
