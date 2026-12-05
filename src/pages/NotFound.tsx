@@ -1,4 +1,4 @@
-import { Button } from '@/components/ui/button';
+import { Link } from 'react-router-dom';
 
 export default function NotFoundPage() {
   return (
@@ -11,12 +11,8 @@ export default function NotFoundPage() {
         </div>
 
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <Button asChild>
-            <a href="/">Return Home</a>
-          </Button>
-          <Button variant="outline" onClick={() => window.history.back()}>
-            Go Back
-          </Button>
+          <Link className="button button-primary" to="/">Return Home</Link>
+          <button className="button button-secondary" onClick={() => window.history.back()}>Go Back</button>
         </div>
       </div>
     </div>
