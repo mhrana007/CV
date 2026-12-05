@@ -1,8 +1,8 @@
 # Next-Generation Portfolio Implementation
 
-Date: 2026-12-05
-Branch: `feature/next-generation-portfolio`
-Production deployment: not changed
+Date: 2026-12-06
+Release branch: `feature/next-generation-portfolio` (merged to `main`)
+Production deployment: successful at https://mhrana007.github.io/CV/
 
 ## Outcome
 
@@ -12,11 +12,11 @@ Modernized the existing React/Vite portfolio in place. The one-page structure, v
 
 | Original finding or request | Status | Implementation / evidence |
 |---|---|---|
-| Obsolete public resume and private details in an unrouted page | Fixed in current branch | Removed `public/Mehedi_Hasan_CV_old.pdf` and `src/pages/Index_old.tsx`; removed all three unrouted page prototypes. Official `public/Mehedi_Hasan_CV.pdf` remains and is checked by production-preview tests. |
-| Sensitive copies may remain in Git history or caches | Unresolved outside this branch | No history rewrite or purge was performed. Owner should review public GitHub history and request cache removal where needed. Current-branch removal does not erase historical copies. |
+| Obsolete public resume and private details in an unrouted page | Removed from released site | Removed `public/Mehedi_Hasan_CV_old.pdf` and `src/pages/Index_old.tsx`; removed all three unrouted page prototypes. The obsolete PDF is absent from the build and its live Pages URL returns 404. The official `public/Mehedi_Hasan_CV.pdf` remains. |
+| Sensitive copies may remain in Git history or caches | Historical exposure confirmed | The obsolete PDF blob exists in public Git history (first located at commit `f944260`, July 4, 2026) and was present at the pre-release `main` tip. Its content was not inspected or reproduced during release verification. No history rewrite or cache purge was done. |
 | Horizontal clipping on mobile | Fixed | Responsive header/sections and text wrapping; Playwright checks 320, 360, 375, 390, 768, 1024, 1280, 1440 and 1920px with no horizontal overflow. |
 | Stale metadata and template favicon | Fixed | Accurate title/description, canonical, Open Graph/Twitter tags, Person JSON-LD, local MH favicon, sitemap and robots sitemap entry. |
-| SPA and GitHub Pages 404 behavior | Improved | Router `Link` respects `/CV`; added `public/404.html` with a `/CV/` return link. Production preview tests the app catch-all and built static 404 artifact. The live Pages response was not exercised because deployment was explicitly excluded. |
+| SPA and GitHub Pages 404 behavior | Verified live | Router links respect `/CV`; the live unknown-route response is HTTP 404 and the custom page includes a return-to-portfolio link. |
 | Pull requests could enter the publish workflow | Fixed | PRs build and test only. Deploy is guarded to pushes to `main` or manual workflow dispatch on `main`, with Pages permissions isolated to the deploy job. |
 | Unrouted page variants and unnecessary PDF generator | Fixed | Removed `Index1.tsx`, `Index2.tsx`, `Index_old.tsx`, jsPDF/html2canvas and types, unused QueryClient provider/package, unused source-locator and tagger plugins, unused Zod and Tailwind Typography. |
 | Duplicate package-manager lockfiles | Fixed | npm is authoritative; removed `pnpm-lock.yaml`; `npm ci` succeeds. Node 26 is recorded in `.nvmrc`, CI, and README. |
@@ -38,13 +38,13 @@ The new visual system uses semantic light/dark tokens, a local MH mark, a compac
 
 The previous lockfile audit recorded 32 advisories. After removing unused packages, updating compatible dependencies (including Vite 6.4.6), and moving the app to React Router 7.18.7, both `npm audit` and `npm audit --omit=dev` report **0 vulnerabilities**. No forced upgrade was used. Node 26 is an LTS release line according to the [official Node.js release schedule](https://nodejs.org/en/about/previous-releases).
 
-The deployment workflow remains configured for GitHub Pages. PR jobs cannot deploy, and no workflow dispatch, push, merge, or production deployment was triggered by this work.
+The deployment workflow is configured for GitHub Pages. PRs run build and test jobs only; a push to `main` triggers deployment after a successful build job.
 
 ## Verification
 
 | Check | Result |
 |---|---|
-| Clean dependency install | `npm ci` passed; 0 vulnerabilities |
+| Clean dependency install | `npm ci` passed in an isolated copy of the release tree; 0 vulnerabilities |
 | TypeScript | `npm run typecheck` passed with strict app settings |
 | Lint | `npm run lint` passed |
 | Production build | `npm run build` passed; output uses `/CV/` base |
@@ -68,7 +68,7 @@ The original implementation screenshots are local artifacts outside the reposito
 
 ## Final Production-Readiness Verification (2026-12-06)
 
-This section records the final verification on the current feature branch against the built Vite preview at `http://127.0.0.1:4173/CV/`. It does not represent a check of the live GitHub Pages deployment.
+This section records the final pre-release verification against the built Vite preview at `http://127.0.0.1:4173/CV/`.
 
 | Area | Actual result |
 |---|---|
@@ -91,18 +91,47 @@ Fresh production-preview screenshots (full-page, light/dark, 1440px desktop, 768
 - Lighthouse desktop: `C:\Users\foize\AppData\Local\Temp\portfolio-final-lighthouse-desktop.json`
 - Lighthouse mobile: `C:\Users\foize\AppData\Local\Temp\portfolio-final-lighthouse-mobile.json`
 
-### Remaining Issues and Readiness
+### Pre-Release Remaining Issues and Readiness
 
 - The one mobile Lighthouse run scored 98 for performance; desktop scored 100. These lab numbers vary between runs, and field performance is unknown. Lighthouse reports image-delivery/render-blocking opportunities; no visual/image redesign was made to chase a lab score.
 - The removed obsolete resume and page prototypes may persist in remote Git history, forks, or caches. This repository work did not rewrite history or request cache purges; review/remediation requires an owner decision.
-- No live deployment was contacted. GitHub Pages custom 404 behavior, headers, cache propagation, and external profile availability remain unverified on the production host.
+- Live production checks are recorded below. External social profile availability beyond their link destinations was not probed.
 - No new dependency was added to the project; Lighthouse was invoked transiently with `npm exec`.
 
-**Readiness: ready for owner review, not deployed.** All local quality gates pass, but historical sensitive-copy review and live-host verification should be resolved after explicit deployment approval. Nothing was merged or deployed.
+**Pre-release status:** ready for owner review; release approval was subsequently granted and production deployment is recorded below.
+
+## Final Production Release (2026-12-06)
+
+| Release item | Actual result |
+|---|---|
+| Feature commit | `beff9db` (`feat: modernize portfolio for production release`) |
+| Pull request | [#1](https://github.com/mhrana007/CV/pull/1), merged to `main` |
+| Merge commit | `3283132d6ebd0bb9394be47742a7983bd9e5c778` |
+| Branch protection | No `main` branch protection or rulesets were configured. PR CI passed before merge. |
+| PR CI | [Run 47556712766](https://github.com/mhrana007/CV/actions/runs/47556712766): build/test job passed; deployment correctly skipped on PR. |
+| Production deployment | [Run 47556851389](https://github.com/mhrana007/CV/actions/runs/47556851389): build, tests, artifact upload, and GitHub Pages deployment all succeeded. |
+| Website | `https://mhrana007.github.io/CV/` returned HTTP 200 with the released title/content. |
+| Live CV / obsolete CV | Official PDF preview/download returned 200 (`application/pdf`); obsolete PDF URL returned 404. The obsolete PDF is not present in `dist`. |
+| Live assets / SEO | Favicon and sitemap returned 200. Title, description, canonical, Open Graph URL, and Person JSON-LD matched production. |
+| Live 404 | Unknown route returned HTTP 404 with the custom “Page not found” response and a return-to-portfolio link. |
+| Live browser behavior | Themes (including system preference), contact actions, social hrefs, navigation, active section, back-to-top, project hover, and widths 320/390/768/1440 passed. No console errors, failed requests, or broken local resources were observed. |
+| Live Lighthouse 13.7.0 | Desktop: Performance 100, Accessibility 100, Best Practices 100, SEO 100. Mobile: Performance 99, Accessibility 100, Best Practices 100, SEO 100. One lab run per profile; not field Core Web Vitals. |
+| Privacy | Current production no longer serves the obsolete PDF. Its blob remains recoverable from public Git history; full historical removal would require history rewriting/cache purge, neither of which was authorized or performed. |
+| Branch cleanup | After merge, successful deployment, and live verification, `feature/next-generation-portfolio` was deleted locally and remotely. |
+| Remaining CI note | GitHub Actions emitted a non-blocking warning that several pinned actions are forced onto Node 24 because Node 20 is deprecated. All jobs succeeded. |
+
+Live browser screenshots and Lighthouse reports are local artifacts outside Git:
+
+- `C:\Users\foize\AppData\Local\Temp\portfolio-live-desktop-dark.png`
+- `C:\Users\foize\AppData\Local\Temp\portfolio-live-mobile-dark.png`
+- `C:\Users\foize\AppData\Local\Temp\portfolio-live-lighthouse-desktop.json`
+- `C:\Users\foize\AppData\Local\Temp\portfolio-live-lighthouse-mobile.json`
+
+**Release status: deployed and live-verified.** Historical Git-object exposure remains the principal privacy issue; the current public site returns 404 for the obsolete CV URL.
 
 ## Acceptance and remaining work
 
-The branch is ready for human review, not production. It has not been pushed, merged or deployed. Review the live GitHub Pages site after an approved merge/deployment. Separately review whether public Git history and cached copies of the removed resume require owner-authorized remediation; this branch intentionally does not rewrite history.
+The portfolio is released on `main` and live-verified. Any further remediation of public Git history or cached copies requires a separate owner decision; no history rewriting was performed.
 
 Run locally with:
 
